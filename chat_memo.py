@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-화두 (Hwadu) — 한글 97 스타일 채팅형 메모장 (chat_memo.py)
+화두 (Hwadu) — 90년대 레트로 워드 감성 채팅형 메모장 (chat_memo.py)
 ====================================================
 채팅처럼 한 줄씩 메모하고, Tab 한 번으로 화자를 바꿔 '반문(상대방)' 말풍선까지
 번갈아 쓰는 셀프 대화형 메모장입니다.
@@ -417,7 +417,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000080'/%3E%3Cg fill='%23ffd84d'%3E%3Crect x='5' y='2' width='6' height='2'/%3E%3Crect x='3' y='5' width='10' height='2'/%3E%3Crect x='7' y='7' width='2' height='2'/%3E%3Crect x='5' y='9' width='6' height='2'/%3E%3Crect x='4' y='11' width='2' height='3'/%3E%3Crect x='10' y='11' width='2' height='3'/%3E%3C/g%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23000080'/%3E%3Cg fill='%238a5a14'%3E%3Crect x='10' y='2' width='3' height='1'/%3E%3Crect x='9' y='3' width='1' height='1'/%3E%3Crect x='13' y='3' width='1' height='1'/%3E%3Crect x='8' y='4' width='1' height='1'/%3E%3Crect x='14' y='4' width='1' height='1'/%3E%3Crect x='7' y='5' width='1' height='1'/%3E%3Crect x='15' y='5' width='1' height='1'/%3E%3Crect x='7' y='6' width='1' height='1'/%3E%3Crect x='15' y='6' width='1' height='1'/%3E%3Crect x='7' y='7' width='1' height='1'/%3E%3Crect x='15' y='7' width='1' height='1'/%3E%3Crect x='7' y='8' width='1' height='1'/%3E%3Crect x='15' y='8' width='1' height='1'/%3E%3Crect x='8' y='9' width='1' height='1'/%3E%3Crect x='14' y='9' width='1' height='1'/%3E%3Crect x='9' y='10' width='5' height='1'/%3E%3C/g%3E%3Cg fill='%23f0c040'%3E%3Crect x='10' y='3' width='3' height='1'/%3E%3Crect x='9' y='4' width='1' height='1'/%3E%3Crect x='11' y='4' width='3' height='1'/%3E%3Crect x='8' y='5' width='1' height='1'/%3E%3Crect x='14' y='5' width='1' height='1'/%3E%3Crect x='8' y='6' width='1' height='1'/%3E%3Crect x='10' y='6' width='3' height='1'/%3E%3Crect x='14' y='6' width='1' height='1'/%3E%3Crect x='8' y='7' width='1' height='1'/%3E%3Crect x='10' y='7' width='1' height='1'/%3E%3Crect x='12' y='7' width='3' height='1'/%3E%3Crect x='8' y='8' width='1' height='1'/%3E%3Crect x='12' y='8' width='3' height='1'/%3E%3Crect x='9' y='9' width='5' height='1'/%3E%3C/g%3E%3Cg fill='%23c98a1e'%3E%3Crect x='9' y='5' width='5' height='1'/%3E%3Crect x='9' y='6' width='1' height='1'/%3E%3Crect x='13' y='6' width='1' height='1'/%3E%3Crect x='9' y='7' width='1' height='1'/%3E%3Crect x='11' y='7' width='1' height='1'/%3E%3Crect x='9' y='8' width='3' height='1'/%3E%3C/g%3E%3Cg fill='%23fff0a8'%3E%3Crect x='10' y='4' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23101820'%3E%3Crect x='1' y='4' width='1' height='1'/%3E%3Crect x='5' y='4' width='1' height='1'/%3E%3Crect x='0' y='5' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='6' y='5' width='1' height='1'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='0' y='7' width='1' height='1'/%3E%3Crect x='6' y='7' width='1' height='1'/%3E%3Crect x='0' y='8' width='1' height='1'/%3E%3Crect x='2' y='8' width='1' height='1'/%3E%3Crect x='4' y='8' width='1' height='1'/%3E%3Crect x='6' y='8' width='1' height='1'/%3E%3Crect x='0' y='9' width='1' height='1'/%3E%3Crect x='6' y='9' width='1' height='1'/%3E%3Crect x='1' y='10' width='1' height='1'/%3E%3Crect x='5' y='10' width='1' height='1'/%3E%3Crect x='14' y='10' width='1' height='1'/%3E%3Crect x='2' y='11' width='3' height='1'/%3E%3Crect x='14' y='11' width='1' height='1'/%3E%3Crect x='1' y='13' width='1' height='1'/%3E%3Crect x='15' y='13' width='1' height='1'/%3E%3Crect x='1' y='14' width='1' height='1'/%3E%3Crect x='15' y='14' width='1' height='1'/%3E%3Crect x='2' y='15' width='14' height='1'/%3E%3C/g%3E%3Cg fill='%23ffffff'%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='2' y='6' width='3' height='1'/%3E%3Crect x='1' y='7' width='5' height='1'/%3E%3Crect x='1' y='8' width='1' height='1'/%3E%3Crect x='3' y='8' width='1' height='1'/%3E%3Crect x='5' y='8' width='1' height='1'/%3E%3Crect x='2' y='9' width='4' height='1'/%3E%3Crect x='5' y='11' width='9' height='1'/%3E%3Crect x='2' y='12' width='13' height='1'/%3E%3Crect x='2' y='13' width='13' height='1'/%3E%3C/g%3E%3Cg fill='%23f4a6b0'%3E%3Crect x='1' y='9' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23cfd6e4'%3E%3Crect x='2' y='10' width='3' height='1'/%3E%3Crect x='15' y='10' width='1' height='1'/%3E%3Crect x='15' y='11' width='1' height='1'/%3E%3Crect x='15' y='12' width='1' height='1'/%3E%3Crect x='2' y='14' width='13' height='1'/%3E%3C/g%3E%3C/svg%3E">
 
     <title>화두</title>
 
@@ -431,8 +431,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <style>
 /* =========================================================
-   화두 (Hwadu) — 한글 97 스타일 로컬 앱
-   Hangul 97 (한글 97) top chrome on a floating program window:
+   화두 (Hwadu) — 90년대 레트로 워드(화두 97) 감성 로컬 앱
+   화두 97 top chrome on a floating program window:
    navy title bar, gray menu bar, pixel toolbars, white ruler.
    The room sidebar, message log, composer and status bar stay in the
    retro Windows 2000 style, centered on pure #ffffff space.
@@ -501,7 +501,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   --shadow-hard: rgba(64, 64, 64, .20);
   --shadow-pop: rgba(0, 0, 0, .28);
 
-  /* Hangul 97 chrome */
+  /* 화두 97 chrome */
   --hwp-title-bg: #000080;
   --hwp-title-text: #ffffff;
   --hwp-ruler-bg: #ffffff;
@@ -654,7 +654,7 @@ body:not(.visitor) .visitor-only { display: none !important; }
   overflow: hidden;
 }
 
-/* Hangul 97 title bar: solid Windows 95/98 navy #000080, yellow pixel ㅎ */
+/* 화두 97 title bar: solid Windows 95/98 navy #000080, pixel snail-cat logo */
 .titlebar {
   flex: 0 0 auto;
   height: 22px;
@@ -711,7 +711,7 @@ body:not(.visitor) .visitor-only { display: none !important; }
 .win-close:focus-visible { outline: 1px dotted #ffffff; outline-offset: 1px; }
 
 /* =========================================================
-   Hangul 97 chrome — menu bar · icon toolbar · format bar
+   화두 97 chrome — menu bar · icon toolbar · format bar
    ========================================================= */
 .menubar {
   flex: 0 0 auto;
@@ -883,7 +883,7 @@ body:not(.visitor) .visitor-only { display: none !important; }
   border-color: var(--bevel-mid) var(--bevel-hi) var(--bevel-hi) var(--bevel-mid);
 }
 
-/* Hangul 97 horizontal ruler — white track, ticks, 0 · 5 · 10 · 15 */
+/* 화두 97 horizontal ruler — white track, ticks, 0 · 5 · 10 · 15 */
 .hwp-ruler {
   flex: 0 0 auto;
   height: 18px;
@@ -1730,29 +1730,18 @@ kbd {
 
 <body class="editor">
 
-<!-- pixel sprites: Hangul 97 ㅎ logo + ruler corner -->
+<!-- pixel sprites: 화두 97 pixel snail-cat logo + ruler corner -->
 <svg class="hwp-sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <symbol id="hwp-logo" viewBox="0 0 16 16">
-    <g fill="#ffd84d">
-      <rect x="5" y="1" width="6" height="1"/>
-      <rect x="5" y="2" width="6" height="1"/>
-      <rect x="3" y="4" width="10" height="1"/>
-      <rect x="3" y="5" width="10" height="1"/>
-      <rect x="7" y="6" width="2" height="1"/>
-      <rect x="5" y="7" width="6" height="1"/>
-      <rect x="4" y="8" width="8" height="1"/>
-      <rect x="4" y="9" width="2" height="1"/>
-      <rect x="10" y="9" width="2" height="1"/>
-      <rect x="3" y="10" width="3" height="1"/>
-      <rect x="10" y="10" width="3" height="1"/>
-      <rect x="3" y="11" width="3" height="1"/>
-      <rect x="10" y="11" width="3" height="1"/>
-      <rect x="4" y="12" width="2" height="1"/>
-      <rect x="10" y="12" width="2" height="1"/>
-      <rect x="4" y="13" width="8" height="1"/>
-      <rect x="5" y="14" width="6" height="1"/>
-      <rect x="7" y="15" width="2" height="1"/>
-    </g>
+    <!-- 16×16 pixel cat-snail: white cat head facing left + golden spiral shell + curly tail -->
+    <g fill="#8a5a14"><rect x="10" y="2" width="3" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="14" y="4" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="15" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="7" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="9" y="10" width="5" height="1"/></g>
+    <g fill="#f0c040"><rect x="10" y="3" width="3" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="3" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="10" y="6" width="3" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="8" y="7" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="12" y="7" width="3" height="1"/><rect x="8" y="8" width="1" height="1"/><rect x="12" y="8" width="3" height="1"/><rect x="9" y="9" width="5" height="1"/></g>
+    <g fill="#c98a1e"><rect x="9" y="5" width="5" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="13" y="6" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="9" y="8" width="3" height="1"/></g>
+    <g fill="#fff0a8"><rect x="10" y="4" width="1" height="1"/></g>
+    <g fill="#101820"><rect x="1" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="0" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="0" y="8" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="0" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="2" y="11" width="3" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="1" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="2" y="15" width="14" height="1"/></g>
+    <g fill="#ffffff"><rect x="1" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="2" y="6" width="3" height="1"/><rect x="1" y="7" width="5" height="1"/><rect x="1" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="5" y="8" width="1" height="1"/><rect x="2" y="9" width="4" height="1"/><rect x="5" y="11" width="9" height="1"/><rect x="2" y="12" width="13" height="1"/><rect x="2" y="13" width="13" height="1"/></g>
+    <g fill="#f4a6b0"><rect x="1" y="9" width="1" height="1"/></g>
+    <g fill="#cfd6e4"><rect x="2" y="10" width="3" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="15" y="11" width="1" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="2" y="14" width="13" height="1"/></g>
   </symbol>
   <symbol id="hwp-ruler-corner" viewBox="0 0 12 12">
     <path fill="#0000a0" d="M1 1h6l2 2v7h-2v1H1z"/>
@@ -1762,7 +1751,7 @@ kbd {
 </svg>
 
 <div class="window" id="icqWindow">
-  <!-- Hangul 97 title bar -->
+  <!-- 화두 97 title bar -->
   <div class="titlebar pywebview-drag-region" id="hwpTitlebar">
     <svg class="titlebar-logo" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><use href="#hwp-logo"></use></svg>
     <span class="titlebar-title" id="hwpFilename">noname01.hwp</span>
@@ -1773,7 +1762,7 @@ kbd {
     </div>
   </div>
 
-  <!-- Hangul 97 menu bar (decorative labels only, no dropdowns) -->
+  <!-- 화두 97 menu bar (decorative labels only, no dropdowns) -->
   <div class="menubar" id="hwpMenubar" aria-hidden="true">
     <span class="menu-item">파일</span>
     <span class="menu-item">편집</span>
@@ -1786,8 +1775,8 @@ kbd {
     <span class="menu-item">도움말</span>
   </div>
 
-  <!-- Hangul 97 icon toolbar -->
-  <div class="hwp-toolbar" role="toolbar" aria-label="한글 97 도구 상자">
+  <!-- 화두 97 icon toolbar -->
+  <div class="hwp-toolbar" role="toolbar" aria-label="화두 97 도구 상자">
     <span class="tb-grip" aria-hidden="true"></span>
     <button class="hwp-tool editor-only" id="newDocBtn" type="button" title="새 메모" aria-label="새 메모"></button>
     <button class="hwp-tool" id="exportBtn" type="button" title=".md 저장" aria-label=".md 저장"></button>
@@ -1852,8 +1841,8 @@ kbd {
     <button class="hwp-tool" id="quitBtn" type="button" title="종료 (화두 끄기)" aria-label="종료"></button>
   </div>
 
-  <!-- Hangul 97 formatting bar (desktop) -->
-  <div class="hwp-formatbar" role="toolbar" aria-label="한글 97 서식 도구" aria-hidden="true">
+  <!-- 화두 97 formatting bar (desktop) -->
+  <div class="hwp-formatbar" role="toolbar" aria-label="화두 97 서식 도구" aria-hidden="true">
     <span class="fmt-pill fmt-style"><span class="fmt-style-ico">스</span><span>바탕글</span><span class="fmt-caret"></span></span>
     <span class="tb-sep"></span>
     <span class="fmt-item fmt-t"><b class="fmt-T">T</b><span>대표</span></span>
@@ -1911,7 +1900,7 @@ kbd {
         </div>
       </header>
 
-      <!-- Hangul 97 horizontal ruler -->
+      <!-- 화두 97 horizontal ruler -->
       <div class="hwp-ruler" aria-hidden="true">
         <span class="ruler-corner"><svg viewBox="0 0 12 12" shape-rendering="crispEdges"><use href="#hwp-ruler-corner"></use></svg></span>
         <div class="ruler-track">
@@ -1960,13 +1949,13 @@ kbd {
     </main>
   </div>
 
-  <div class="statusbar" role="status" aria-label="한글 97 상태">
+  <div class="statusbar" role="status" aria-label="화두 97 상태">
     <span class="status-item status-online">
       <span class="status-dot" aria-hidden="true"></span>
       <span>Online</span>
     </span>
     <span class="status-item status-message">화두 · 자동 저장됨</span>
-    <span class="status-item status-clock">한글 97</span>
+    <span class="status-item status-clock">화두 97</span>
   </div>
 </div>
 
@@ -1976,7 +1965,7 @@ kbd {
 <script>
 /* =========================================================
    화두 (Hwadu) — 로컬 앱 화면
-   한글 97 스타일 껍데기 + 로컬 서버(127.0.0.1) API
+   화두 97(90년대 레트로 워드) 스타일 껍데기 + 로컬 서버(127.0.0.1) API
    - 방/메시지는 서버의 hwadu_data.json 한 파일에 자동 저장
    - Tab으로 화자(나 ↔ 반문) 전환, Enter 전송, Shift+Enter 줄바꿈
    ========================================================= */
@@ -1992,7 +1981,7 @@ const ICONS = {
   panel: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="14" height="12" fill="#ffffff"/><path fill="#000" d="M1 2h14v1H1zM1 13h14v1H1zM1 2h1v12H1zM14 2h1v12h-1z"/><rect x="2" y="3" width="5" height="10" fill="#000080"/><rect x="8" y="4" width="6" height="1" fill="#000"/><rect x="8" y="7" width="6" height="1" fill="#000"/><rect x="8" y="10" width="4" height="1" fill="#000"/></svg>',
   edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
-  /* Hangul 97 pixel toolbar icons (16×16, crisp edges) */
+  /* 화두 97 pixel toolbar icons (16×16, crisp edges) */
   sun: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="#000000"><rect x="7" y="1" width="2" height="1"/><rect x="7" y="2" width="2" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="11" y="3" width="2" height="1"/><rect x="3" y="4" width="2" height="1"/><rect x="6" y="4" width="4" height="1"/><rect x="11" y="4" width="2" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="11" y="6" width="1" height="1"/><rect x="1" y="7" width="2" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="2" height="1"/><rect x="1" y="8" width="2" height="1"/><rect x="4" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="13" y="8" width="2" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="5" y="10" width="1" height="1"/><rect x="10" y="10" width="1" height="1"/><rect x="3" y="11" width="2" height="1"/><rect x="6" y="11" width="4" height="1"/><rect x="11" y="11" width="2" height="1"/><rect x="3" y="12" width="2" height="1"/><rect x="11" y="12" width="2" height="1"/><rect x="7" y="13" width="2" height="1"/><rect x="7" y="14" width="2" height="1"/></g><g fill="#ffd84d"><rect x="6" y="5" width="4" height="1"/><rect x="5" y="6" width="6" height="1"/><rect x="5" y="7" width="6" height="1"/><rect x="5" y="8" width="6" height="1"/><rect x="5" y="9" width="6" height="1"/><rect x="6" y="10" width="4" height="1"/></g></svg>',
   moon: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g fill="#000000"><rect x="5" y="3" width="2" height="1"/><rect x="4" y="4" width="2" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="3" y="5" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="2" y="7" width="2" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="6" y="8" width="1" height="1"/><rect x="2" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="2" y="10" width="2" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="6" y="11" width="1" height="1"/><rect x="3" y="12" width="2" height="1"/><rect x="6" y="12" width="2" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="5" y="14" width="3" height="1"/></g><g fill="#ffd84d"><rect x="6" y="4" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="4" y="6" width="2" height="1"/><rect x="4" y="7" width="2" height="1"/><rect x="3" y="8" width="3" height="1"/><rect x="3" y="9" width="3" height="1"/><rect x="4" y="10" width="2" height="1"/><rect x="4" y="11" width="2" height="1"/><rect x="5" y="12" width="1" height="1"/><rect x="6" y="13" width="1" height="1"/></g></svg>',
   newDoc: '<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000" d="M3 1h8l4 4v10H3z"/><path fill="#fff" d="M4 2h6l4 4v8H4z"/><path fill="#c0c0c0" d="M10 2v4h4z"/><path fill="#808080" d="M10 2l4 4h-1.5L10 3.5z"/></svg>',
@@ -2257,8 +2246,8 @@ function renderSidebar() {
   }
 }
 
-/* ---------- 한글 97 제목 표시줄 파일 이름 ---------- */
-// 현재 방 이름을 한글 97 문서 이름으로 보여준다. 방이 없거나 기본 이름('새 메모')이면 noname01.hwp.
+/* ---------- 화두 97 제목 표시줄 파일 이름 ---------- */
+// 현재 방 이름을 화두 97 문서 이름으로 보여준다. 방이 없거나 기본 이름('새 메모')이면 noname01.hwp.
 function hwpFileName(room) {
   const name = room && typeof room.name === 'string' ? room.name.trim() : '';
   if (!name || /^새 메모(\s*\d+)?$/.test(name)) return 'noname01.hwp';
