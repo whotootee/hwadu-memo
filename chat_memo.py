@@ -162,7 +162,7 @@ class Store:
             ("other", "엔터 누르면 메모 저장"),
             ("me", "탭 누르면 화자 전환"),
             ("other", "새 메모는 툴바의 새 문서 아이콘"),
-            ("me", "저장은 저장 아이콘"),
+            ("me", ".md 파일 저장은 저장 아이콘"),
         ]
         room["messages"] = [self._new_message(sp, text, ts) for sp, text in guide]
         return room
