@@ -647,7 +647,7 @@ body:not(.visitor) .visitor-only { display: none !important; }
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  padding: 10px 12px;
+  padding: 5px 6px;
   background: var(--bg);
   border: 0;
   box-shadow: none;
@@ -1654,12 +1654,12 @@ kbd {
   .hint { display: none; }
 }
 @media (max-width: 760px) {
-  .window { padding: 6px 8px; }
+  .window { padding: 4px 5px; }
   .sidebar {
     position: absolute;
-    top: 6px;
-    bottom: 6px;
-    left: 8px;
+    top: 4px;
+    bottom: 4px;
+    left: 5px;
     width: min(280px, calc(100% - 44px));
     height: 100%;
     z-index: 50;
@@ -1672,7 +1672,7 @@ kbd {
   .backdrop {
     display: block;
     position: absolute;
-    inset: 6px 8px;
+    inset: 4px 5px;
     z-index: 45;
     background: rgba(0, 0, 0, .34);
     opacity: 0;
