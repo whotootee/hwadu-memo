@@ -646,7 +646,8 @@ body:not(.visitor) .visitor-only { display: none !important; }
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
   background: var(--bg);
   border: 0;
   box-shadow: none;
@@ -660,7 +661,7 @@ body:not(.visitor) .visitor-only { display: none !important; }
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 14px;
+  padding: 1px 4px;
   background: var(--hwp-title-bg);
   border-bottom: 1px solid #404040;
   color: var(--hwp-title-text);
@@ -965,7 +966,7 @@ body:not(.visitor) .visitor-only { display: none !important; }
   display: flex;
   align-items: stretch;
   gap: 3px;
-  padding: 2px 12px 2px;
+  padding: 2px 2px 0;
   background: var(--bg);
   border-top: 1px solid var(--bevel-hi);
   box-shadow: 0 -1px 0 var(--bevel-mid);
@@ -1653,11 +1654,12 @@ kbd {
   .hint { display: none; }
 }
 @media (max-width: 760px) {
+  .window { padding: 6px 8px; }
   .sidebar {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
+    top: 6px;
+    bottom: 6px;
+    left: 8px;
     width: min(280px, calc(100% - 44px));
     height: 100%;
     z-index: 50;
@@ -1670,7 +1672,7 @@ kbd {
   .backdrop {
     display: block;
     position: absolute;
-    inset: 0;
+    inset: 6px 8px;
     z-index: 45;
     background: rgba(0, 0, 0, .34);
     opacity: 0;
@@ -3329,6 +3331,8 @@ class NativeApi:
         self._server = None
         self._window = None
         self._webview = None
+        self._is_maximized = False
+        self._saved_geom = None
 
     def _attach(self, webview_mod, window, server) -> None:
         self._webview = webview_mod
@@ -3413,32 +3417,45 @@ class NativeApi:
         return {"ok": True}
 
     def toggle_maximize_app(self):
-        """창을 최대화하거나 원래 크기로 되돌린다."""
+        """창을 최대화하거나, 최대화 전 크기·위치로 되돌린다."""
         window = self._window
         if window is None:
             return {"ok": False, "error": "창이 없어요"}
         try:
-            try:
-                is_max = bool(window.maximized)
-            except Exception:  # noqa: BLE001
-                is_max = False
-            if is_max:
-                if hasattr(window, "restore"):
-                    window.restore()
-                    maximized = False
-                else:
-                    window.toggle_fullscreen()
-                    maximized = False
-            else:
+            if not self._is_maximized:
+                # 최대화 직전 창 크기·위치를 기록해 둔다.
+                try:
+                    self._saved_geom = (
+                        int(window.x),
+                        int(window.y),
+                        int(window.width),
+                        int(window.height),
+                    )
+                except Exception:  # noqa: BLE001
+                    self._saved_geom = None
                 if hasattr(window, "maximize"):
                     window.maximize()
-                    maximized = True
                 else:
                     window.toggle_fullscreen()
-                    maximized = True
+                self._is_maximized = True
+            else:
+                if hasattr(window, "restore"):
+                    window.restore()
+                # macOS 프레임리스(Cocoa) 창에서도 최대화 전 크기·위치로 항상 돌아오게 명시적으로 복원
+                geom = self._saved_geom
+                if geom is not None:
+                    try:
+                        x, y, w, h = geom
+                        if hasattr(window, "resize"):
+                            window.resize(int(w), int(h))
+                        if hasattr(window, "move"):
+                            window.move(int(x), int(y))
+                    except Exception:  # noqa: BLE001
+                        pass
+                self._is_maximized = False
         except Exception as e:  # noqa: BLE001
             return {"ok": False, "error": str(e)}
-        return {"ok": True, "maximized": maximized}
+        return {"ok": True, "maximized": self._is_maximized}
 
     def quit_app(self):
         """창을 닫고 로컬 HTTP 서버까지 깔끔하게 내린다."""
