@@ -1,0 +1,9 @@
+.build-venv/
+build/
+dist/
+*.spec
+*.icns
+.build-icon.iconset/
+__pycache__/
+hwadu_data.json
+.DS_Store
